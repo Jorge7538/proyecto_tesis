@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión</title>
+    <link rel="stylesheet" href="{% static 'login.css' %}">
+</head>
+<body>
+    
+    <div class="login-container">
+        <h2>Acceso al Sistema</h2>
+        
+        {% if form.errors %}
+            <div class="error-msg">Tu usuario o contraseña no coinciden. Inténtalo de nuevo.</div>
+        {% endif %}
+
+        <form method="post" action="{% url 'login' %}">
+            {% csrf_token %}
+            
+            {{ form.as_p }}
+            
+            <button type="submit" class="btn-submit">Entrar</button>
+        </form>
+    </div>
+
+</body>
+</html>
